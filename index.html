@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مدرسة العلم</title>
+<style>
+:root{--blue:#1457a6;--blue2:#2476d2;--bg:#f4f7fb;--ink:#172235;--muted:#66758a;--line:#e2e9f2}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#104786,#287bd0);color:white;padding:22px max(18px,calc((100% - 1120px)/2));}
+.brand{display:flex;align-items:center;gap:12px}.logo{background:white;color:var(--blue);border-radius:14px;width:48px;height:48px;display:grid;place-items:center;font-size:25px}
+h1{font-size:23px;margin:0}header p{margin:5px 0 0;color:#dcecff;font-size:13px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}button,select,input,textarea{font:inherit}
+nav button,.btn{border:0;border-radius:10px;padding:10px 15px;cursor:pointer;background:white;color:var(--blue);font-weight:bold}
+nav button.active,.btn.primary{background:#0f4d91;color:white}main{max-width:1120px;margin:24px auto;padding:0 18px}
+.hero{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.hero h2{margin:0 0 8px;font-size:24px}.muted{color:var(--muted);font-size:14px;line-height:1.7}
+.pill{display:inline-block;background:#e8f3ff;color:#1457a6;padding:6px 10px;border-radius:30px;font-size:12px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px;margin:18px 0}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:17px}
+.card h3{margin:8px 0}.icon{font-size:25px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+label{display:block;font-size:13px;font-weight:bold;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ccd7e5;border-radius:10px;background:white;color:var(--ink)}
+textarea{min-height:85px;resize:vertical}.field{max-width:520px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:25px 0 10px}
+.section-title h2{font-size:19px;margin:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.btn{background:#eaf2fc;color:var(--blue)}.btn.danger{background:#fff0f0;color:#a52222}
+.item{border-top:1px solid var(--line);padding:13px 0}.hidden{display:none!important}
+.notice{background:#fff8e8;border:1px solid #f2dfae;padding:12px;border-radius:10px;color:#76571a;font-size:13px;line-height:1.7}
+footer{text-align:center;color:var(--muted);padding:28px;font-size:12px}
+@media(max-width:600px){.hero{display:block}.hero .pill{margin-top:12px}header{padding:18px}nav button{flex:1}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">🎓</div><div><h1>مدرسة العلم</h1><p>طريقك نحو التفوق • منصة تعليمية مجانية</p></div></div>
+<nav>
+<button class="active" data-page="home">الرئيسية</button><button data-page="lessons">الدروس</button><button data-page="exams">الامتحانات</button><button data-page="files">المذكرات</button><button data-page="admin">إدارة المنصة</button>
+</nav></header>
+<main>
+<section id="home" class="page">
+<div class="hero"><div><span class="pill">محتوى مجاني</span><h2>أهلاً بك في مدرسة العلم</h2><div class="muted">اختر مرحلتك وصفك الدراسي، ثم ابدأ التعلم من مكان واحد.</div></div><div style="font-size:55px">📚</div></div>
+<div class="section-title"><h2>اختر المرحلة والصف</h2></div>
+<div class="grid">
+<div class="card"><label>المرحلة</label><select id="stage"><option>ابتدائي</option><option>إعدادي</option><option>ثانوي</option></select></div>
+<div class="card"><label>الصف</label><select id="grade"></select></div>
+<div class="card"><label>المادة</label><select id="subject"></select></div>
+</div>
+<div class="section-title"><h2>أقسام المنصة</h2></div>
+<div class="grid">
+<div class="card"><div class="icon">▶️</div><h3>فيديوهات الشرح</h3><p class="muted">شاهد الدروس حسب الصف والمادة.</p></div>
+<div class="card"><div class="icon">📝</div><h3>الامتحانات</h3><p class="muted">تدرب واختبر فهمك واحصل على نتيجتك.</p></div>
+<div class="card"><div class="icon">📄</div><h3>المذكرات</h3><p class="muted">ملخصات وملفات تعليمية منظمة.</p></div>
+</div></section>
+<section id="lessons" class="page hidden"><div class="section-title"><h2>الدروس والفيديوهات</h2><span class="pill">حسب الصف والمادة</span></div><div id="lessonList" class="card"></div></section>
+<section id="exams" class="page hidden"><div class="section-title"><h2>الامتحانات</h2></div><div id="examList" class="card"></div></section>
+<section id="files" class="page hidden"><div class="section-title"><h2>المذكرات والملفات</h2></div><div id="fileList" class="card"></div></section>
+<section id="admin" class="page hidden">
+<div class="hero"><div><h2>لوحة إدارة مدرسة العلم</h2><p class="muted">أضف المحتوى التعليمي ونظّمه بنفسك.</p></div><div class="icon">🛠️</div></div>
+<div class="notice" style="margin-top:15px">هذه نسخة تجريبية تحفظ البيانات على نفس المتصفح فقط. تسجيل الدخول وقاعدة البيانات الآمنة ورفع الملفات الحقيقي تحتاج إلى خادم قبل نشر المنصة للطلاب. لا تضع كلمة مرور حقيقية أو بيانات طلاب في هذه النسخة.</div>
+<div class="card field" style="margin-top:15px"><h3>إضافة محتوى تعليمي</h3>
+<label>نوع المحتوى</label><select id="kind"><option value="lesson">درس / فيديو</option><option value="exam">امتحان</option><option value="file">مذكرة / ملف</option></select>
+<label>المرحلة</label><select id="aStage"><option>ابتدائي</option><option>إعدادي</option><option>ثانوي</option></select>
+<label>الصف</label><select id="aGrade"></select>
+<label>المادة</label><select id="aSubject"></select>
+<label>عنوان المحتوى</label><input id="title" placeholder="مثال: مقدمة الوحدة الأولى">
+<label>رابط الفيديو أو الملف (اختياري)</label><input id="url" placeholder="https://...">
+<label>وصف أو تعليمات</label><textarea id="description" placeholder="اكتب وصف الدرس أو تعليمات الامتحان"></textarea>
+<div id="questionFields" class="hidden"><label>السؤال</label><input id="question" placeholder="اكتب سؤال الاختيار من متعدد"><label>الإجابة الصحيحة</label><input id="answer" placeholder="اكتب الإجابة الصحيحة"></div>
+<div class="actions"><button class="btn primary" id="add">إضافة المحتوى</button></div><p id="status" class="muted"></p>
+</div>
+<div class="section-title"><h2>المحتوى المضاف</h2><button class="btn danger" id="clear">حذف كل بيانات التجربة</button></div><div id="adminList" class="card"></div>
+</section>
+</main><footer>مدرسة العلم © 2026 • منصة تعليمية مجانية</footer>
+<script>
+const subjects={
+"ابتدائي":["اللغة العربية","الرياضيات","اللغة الإنجليزية","العلوم","الدراسات الاجتماعية","التربية الدينية"],
+"إعدادي":["اللغة العربية","الرياضيات","اللغة الإنجليزية","العلوم","الدراسات الاجتماعية","التربية الدينية"],
+"ثانوي":["اللغة العربية","اللغة الإنجليزية","الرياضيات","الفيزياء","الكيمياء","الأحياء","التاريخ","الجغرافيا"]
+};
+const grades={"ابتدائي":["الأول الابتدائي","الثاني الابتدائي","الثالث الابتدائي","الرابع الابتدائي","الخامس الابتدائي","السادس الابتدائي"],"إعدادي":["الأول الإعدادي","الثاني الإعدادي","الثالث الإعدادي"],"ثانوي":["الأول الثانوي","الثاني الثانوي","الثالث الثانوي"]};
+let data=JSON.parse(localStorage.getItem("madrasatAlElm")||"[]");
+const $=id=>document.getElementById(id);
+function fill(stageId,gradeId,subjectId){let st=$(stageId).value;$(gradeId).innerHTML=grades[st].map(x=>`<option>${x}</option>`).join("");$(subjectId).innerHTML=subjects[st].map(x=>`<option>${x}</option>`).join("")}
+fill("stage","grade","subject");fill("aStage","aGrade","aSubject");
+$("stage").onchange=()=>fill("stage","grade","subject");$("aStage").onchange=()=>fill("aStage","aGrade","aSubject");
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));$(b.dataset.page).classList.remove("hidden");render()});
+$("kind").onchange=()=> $("questionFields").classList.toggle("hidden",$("kind").value!=="exam");
+function save(){localStorage.setItem("madrasatAlElm",JSON.stringify(data));render()}
+$("add").onclick=()=>{let title=$("title").value.trim();if(!title){$("status").textContent="من فضلك اكتب عنوان المحتوى.";return}
+data.push({id:Date.now(),kind:$("kind").value,stage:$("aStage").value,grade:$("aGrade").value,subject:$("aSubject").value,title,url:$("url").value.trim(),description:$("description").value.trim(),question:$("question").value.trim(),answer:$("answer").value.trim()});save();$("title").value=$("url").value=$("description").value=$("question").value=$("answer").value="";$("status").textContent="تمت إضافة العنصر إلى بيانات هذه النسخة التجريبية."};
+$("clear").onclick=()=>{if(confirm("هل تريد حذف كل محتوى التجربة من هذا المتصفح؟")){data=[];save()}};
+function link(url){return /^https?:\\/\\//i.test(url||"")?`<a href="${url}" target="_blank" rel="noopener">فتح الرابط</a>`:""}
+function render(){
+const current={stage:$("stage").value,grade:$("grade").value,subject:$("subject").value};
+const filtered=data.filter(x=>x.stage===current.stage&&x.grade===current.grade&&x.subject===current.subject);
+const names={lesson:"درس",exam:"امتحان",file:"مذكرة"};
+function list(items,withAnswers=false){return items.length?items.map(x=>`<div class="item"><b>${esc(x.title)}</b><div class="muted">${x.stage} • ${x.grade} • ${x.subject}</div><p class="muted">${esc(x.description||"")}</p>${link(x.url)} ${withAnswers&&x.question?`<p>${esc(x.question)}</p><details><summary>عرض الإجابة (للمعاينة)</summary>${esc(x.answer)}</details>`:""}</div>`).join(""):"<p class='muted'>لا يوجد محتوى مضاف لهذا الاختيار بعد. سيظهر المحتوى هنا عندما تضيفه من لوحة الإدارة.</p>"}
+$("lessonList").innerHTML=list(filtered.filter(x=>x.kind==="lesson"));
+$("examList").innerHTML=list(filtered.filter(x=>x.kind==="exam"),true);
+$("fileList").innerHTML=list(filtered.filter(x=>x.kind==="file"));
+$("adminList").innerHTML=data.length?data.map(x=>`<div class="item"><b>${names[x.kind]}: ${esc(x.title)}</b><div class="muted">${x.stage} • ${x.grade} • ${x.subject}</div><button class="btn danger" onclick="removeItem(${x.id})">حذف</button></div>`).join(""):"<p class='muted'>لم تتم إضافة محتوى بعد.</p>";
+}
+function removeItem(id){data=data.filter(x=>x.id!==id);save()}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+["grade","subject"].forEach(id=>$(id).onchange=render);render();
+</script></body></html>
